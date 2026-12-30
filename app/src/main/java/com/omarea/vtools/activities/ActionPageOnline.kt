@@ -124,6 +124,10 @@ class ActionPageOnline : ActivityBase() {
                 if (extras.containsKey("downloadUrl")) {
                     val downloader = Downloader(this)
                     val url = extras.getString("downloadUrl")!!
+                    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                        Toast.makeText(this, "下载地址无效！", Toast.LENGTH_SHORT).show()
+                        return
+                    }
                     val taskAliasId = if (extras.containsKey("taskId")) extras.getString("taskId")!! else UUID.randomUUID().toString()
 
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {

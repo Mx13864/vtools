@@ -62,7 +62,8 @@ class ActionShortcutManager(private var context: Context) {
     }
 
     // 存储快捷方式的页面信息对象
-    private fun saveShortcutTarget(pageNode: PageNode): String {
+    // 保存快捷方式的页面信息对象（供 ActionPage 通过 shortcutId 读取）
+    public fun saveShortcutTarget(pageNode: PageNode): String {
         val id = System.currentTimeMillis().toString()
         ObjectStorage<PageNode>(context).save(pageNode, id)
         return id

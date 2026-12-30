@@ -158,21 +158,57 @@ class ActivityAddinOnline : ActivityBase() {
             }
 
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
-                return tryGetPowercfg(view, url)
+                if (tryGetPowercfg(view, url)) {
+                    return true
+                }
+                if (!isTrustedUrl(url)) {
+                    openInExternalBrowser(url)
+                    return true
+                }
+                return false
             }
 
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 if (view != null && request != null) {
                     val url = request.url.toString()
-                    return this.tryGetPowercfg(view, url)
+                    if (tryGetPowercfg(view, url)) {
+                        return true
+                    }
+                    if (!isTrustedUrl(url)) {
+                        openInExternalBrowser(url)
+                        return true
+                    }
+                    return false
                 }
                 return super.shouldOverrideUrlLoading(view, request)
+            }
+
+            private fun isTrustedUrl(url: String?): Boolean {
+                if (url == null || url.isEmpty()) {
+                    return true
+                }
+                return url.startsWith("file:///android_asset")
+                        || url.startsWith("about:blank")
+                        || url.startsWith("https://vtools.oss-cn-beijing.aliyuncs.com/")
+                        || url.startsWith("https://vtools.omarea.com/")
+                        || url.startsWith("https://helloklf.github.io/")
+                        || url.startsWith("https://github.com/")
+                        || url.startsWith("https://raw.githubusercontent.com/")
+            }
+
+            private fun openInExternalBrowser(url: String?) {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                } catch (ex: Exception) {
+                }
             }
         })
 
         vtools_online.settings.javaScriptEnabled = true
         vtools_online.settings.setLoadWithOverviewMode(true);
         vtools_online.settings.setUseWideViewPort(true);
+        vtools_online.settings.allowFileAccess = false
+        vtools_online.settings.allowContentAccess = false
 
         val url = vtools_online.url
         if (url != null) {
@@ -184,8 +220,12 @@ class ActivityAddinOnline : ActivityBase() {
                                 return chooseFilePath(fileSelectedInterface)
                             }
                         }).inject(this, false)
+                injectSceneUI()
             }
         }
+    }
+
+    private fun injectSceneUI() {
         vtools_online.addJavascriptInterface(object {
             @JavascriptInterface
             public fun setStatusBarColor(colorStr: String): Boolean {

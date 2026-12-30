@@ -24,6 +24,9 @@ class TryOpenActivity(private val context:  Context, private val activity:String
     }
     fun tryOpen(): Boolean {
         if (activity.startsWith("am ")) {
+            if (!activity.startsWith("am start")) {
+                return false
+            }
             return KeepShellPublic.doCmdSync(activity).contains("Start")
             // am start -W -n com.miui.voiceassist/com.xiaomi.voiceassistant.AiSettings.AiShortcutActivity -a action.intent.action.VIEW
         } else {

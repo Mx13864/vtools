@@ -120,7 +120,7 @@ class FragmentHome : androidx.fragment.app.Fragment() {
 
         home_help.setOnClickListener {
             try {
-                val uri = Uri.parse("http://vtools.omarea.com/")
+                val uri = Uri.parse("https://vtools.omarea.com/")
                 val intent = Intent(Intent.ACTION_VIEW, uri)
                 startActivity(intent)
             } catch (ex: Exception) {
