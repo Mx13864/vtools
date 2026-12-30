@@ -204,6 +204,7 @@
         <item>/sdcard</item>
         <item>/system/etc</item>
         <item>/vendor/etc</item>
+        <item>/data/vendor/thermal/config</item>
     </string-array>
     <string-array name="cgroup_mem_values">
         <item></item>
