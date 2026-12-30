@@ -24,11 +24,12 @@ jobs:
 
     - name: Install Android SDK components
       run: |
-        yes | sdkmanager --licenses > /dev/null 2>&1 || true
-        [ -d "$ANDROID_HOME/platforms/android-30" ] || sdkmanager "platforms;android-30"
-        [ -d "$ANDROID_HOME/build-tools/29.0.2" ] || sdkmanager "build-tools;29.0.2"
-        [ -d "$ANDROID_HOME/ndk/23.1.7779620" ] || sdkmanager "ndk;23.1.7779620"
-        [ -d "$ANDROID_HOME/cmake/3.10.2.4988404" ] || sdkmanager "cmake;3.10.2.4988404"
+        SDKMANAGER="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
+        yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+        [ -d "$ANDROID_HOME/platforms/android-30" ] || "$SDKMANAGER" "platforms;android-30"
+        [ -d "$ANDROID_HOME/build-tools/29.0.2" ] || "$SDKMANAGER" "build-tools;29.0.2"
+        [ -d "$ANDROID_HOME/ndk/23.1.7779620" ] || "$SDKMANAGER" "ndk;23.1.7779620"
+        [ -d "$ANDROID_HOME/cmake/3.10.2.4988404" ] || "$SDKMANAGER" "cmake;3.10.2.4988404"
 
     - name: Remove stale local.properties
       run: rm -f app/local.properties
