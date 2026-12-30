@@ -122,9 +122,26 @@ class ActivityAppXposedDetails : ActivityBase() {
         }
     }
 
+    private fun verifyVaddinSignature(): Boolean {
+        return try {
+            val pm = packageManager
+            val selfInfo = pm.getPackageInfo(packageName, android.content.pm.PackageManager.GET_SIGNATURES)
+            val vaddinInfo = pm.getPackageInfo("com.omarea.vaddin", android.content.pm.PackageManager.GET_SIGNATURES)
+            val selfSigs = selfInfo.signatures
+            val vaddinSigs = vaddinInfo.signatures
+            selfSigs != null && vaddinSigs != null && selfSigs.contentEquals(vaddinSigs)
+        } catch (ex: Exception) {
+            false
+        }
+    }
+
     private fun bindService() {
         tryUnBindAddin()
         try {
+            if (!verifyVaddinSignature()) {
+                Toast.makeText(applicationContext, "检测到非官方“Scene-高级设定”插件，已拒绝连接！", Toast.LENGTH_LONG).show()
+                return
+            }
             val intent = Intent();
             //绑定服务端的service
             intent.setAction("com.omarea.vaddin.ConfigUpdateService");

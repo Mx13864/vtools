@@ -102,6 +102,9 @@ class SceneMode private constructor(private val context: AccessibilityScenceMode
         }
 
         fun suspendApp(app: String) {
+            if (!app.matches(Regex("^[a-zA-Z0-9_.]+$"))) {
+                return
+            }
             if (app.equals("com.android.vending")) {
                 GAppsUtilis().disable(KeepShellPublic.secondaryKeepShell);
             } else {
@@ -110,6 +113,9 @@ class SceneMode private constructor(private val context: AccessibilityScenceMode
         }
 
         fun freezeApp(app: String) {
+            if (!app.matches(Regex("^[a-zA-Z0-9_.]+$"))) {
+                return
+            }
             if (app.equals("com.android.vending")) {
                 GAppsUtilis().disable(KeepShellPublic.secondaryKeepShell);
             } else {
@@ -118,6 +124,9 @@ class SceneMode private constructor(private val context: AccessibilityScenceMode
         }
 
         fun unfreezeApp(app: String) {
+            if (!app.matches(Regex("^[a-zA-Z0-9_.]+$"))) {
+                return
+            }
             getCurrentInstance()?.setFreezeAppLeaveTime(app)
 
             if (app.equals("com.android.vending")) {

@@ -34,9 +34,26 @@ public class XposedExtension(private val context: Context) {
 
     private lateinit var conn:ServiceConnection
 
+    private fun verifyVaddinSignature(): Boolean {
+        return try {
+            val pm = context.packageManager ?: return false
+            val selfInfo = pm.getPackageInfo(context.packageName, android.content.pm.PackageManager.GET_SIGNATURES)
+            val vaddinInfo = pm.getPackageInfo("com.omarea.vaddin", android.content.pm.PackageManager.GET_SIGNATURES)
+            val selfSigs = selfInfo.signatures
+            val vaddinSigs = vaddinInfo.signatures
+            selfSigs != null && vaddinSigs != null && selfSigs.contentEquals(vaddinSigs)
+        } catch (ex: Exception) {
+            false
+        }
+    }
+
     public fun bindService(onCompleted: Runnable):Boolean {
         try {
             if (context.packageManager?.getPackageInfo("com.omarea.vaddin", 0) == null) {
+                return false
+            }
+            if (!verifyVaddinSignature()) {
+                Toast.makeText(this.context, "检测到非官方“Scene-高级设定”插件，已拒绝连接！", Toast.LENGTH_LONG).show()
                 return false
             }
         } catch (ex: Exception) {
