@@ -67,23 +67,13 @@
 
         <activity
             android:name=".activities.ActivityPowerModeTile"
-            android:exported="true"
+            android:exported="false"
             android:screenOrientation="behind">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".activities.ActivityAppXposedDetails"
-            android:exported="true"
+            android:exported="false"
             android:screenOrientation="behind">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
         </activity>
 
         <service
@@ -92,27 +82,18 @@
         <service
             android:name="com.omarea.scene_mode.SceneTaskIntentService"
             android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.omarea.scene_mode.TimingTaskReceiver" />
-            </intent-filter>
+            android:exported="false">
         </service>
 
         <receiver
             android:name="com.omarea.scene_mode.ReceiverSceneMode"
             android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.omarea.scene_mode.ReceiverSceneMode" />
-            </intent-filter>
+            android:exported="false">
         </receiver>
         <receiver
             android:name="com.omarea.vtools.ReceiverCompileState"
             android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="com.omarea.vtools.ReceiverCompileState" />
-            </intent-filter>
+            android:exported="false">
         </receiver>
 
         <meta-data
@@ -324,9 +305,9 @@
         <receiver
             android:name="com.omarea.scene_mode.ReceiverShortcut"
             android:enabled="true"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
-                <action android:name="@string/" />
+                <action android:name="@string/scene_create_shortcut_action" />
 
                 <category android:name="android.intent.category.HOME" />
             </intent-filter>

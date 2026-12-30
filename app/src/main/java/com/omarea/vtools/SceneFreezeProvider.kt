@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.database.Cursor
 import android.net.Uri
+import android.os.Binder
 import com.omarea.Scene
 import com.omarea.scene_mode.SceneMode
 import com.omarea.store.SpfConfig
@@ -57,12 +58,25 @@ class SceneFreezeProvider : ContentProvider() {
         if (values != null && values.containsKey("packageName") && values.containsKey("source")) {
             val packageName = values.get("packageName").toString()
             val source = values.get("source").toString()
-            if (whiteList.contains(source) || allowXposedOpen()) {
+            if (verifyCaller(source) || allowXposedOpen()) {
                 SceneMode.unfreezeApp(packageName)
             }
             return uri;
         }
         return null
+    }
+
+    private fun verifyCaller(source: String): Boolean {
+        if (!whiteList.contains(source)) {
+            return false
+        }
+        return try {
+            val callerUid = Binder.getCallingUid()
+            val packages = context?.packageManager?.getPackagesForUid(callerUid)
+            packages?.contains(source) == true
+        } catch (ex: Exception) {
+            false
+        }
     }
 
     override fun onCreate(): Boolean {

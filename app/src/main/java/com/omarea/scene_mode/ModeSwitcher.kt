@@ -217,7 +217,7 @@ open class ModeSwitcher {
                         val strictMode = Scene.getBoolean(SpfConfig.GLOBAL_SPF_DYNAMIC_CONTROL_STRICT, false)
                         if (dynamic && strictMode) {
                             keepShellExec(
-                                    "export top_app=$packageName\n" +
+                                    "export top_app=\"$packageName\"\n" +
                                             "sh $configProvider '$mode' > /dev/null 2>&1"
                             )
                         } else {
