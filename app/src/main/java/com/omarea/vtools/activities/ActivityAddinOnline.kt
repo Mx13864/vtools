@@ -194,6 +194,7 @@ class ActivityAddinOnline : ActivityBase() {
                         || url.startsWith("https://helloklf.github.io/")
                         || url.startsWith("https://github.com/")
                         || url.startsWith("https://raw.githubusercontent.com/")
+                        || url.startsWith("https://objects.githubusercontent.com/")
             }
 
             private fun openInExternalBrowser(url: String?) {
