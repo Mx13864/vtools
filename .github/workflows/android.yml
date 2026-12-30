@@ -2,9 +2,9 @@ name: Android CI
 
 on:
   push:
-    branches: [ master, scene5-mod ]
+    branches: [ master ]
   pull_request:
-    branches: [ master, scene5-mod ]
+    branches: [ master ]
   workflow_dispatch:
 
 jobs:
