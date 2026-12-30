@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import com.omarea.common.shared.FileWrite
+import com.omarea.common.shell.KeepShellPublic
 import com.omarea.common.ui.DialogHelper
 import com.omarea.vtools.R
 import kotlinx.android.synthetic.main.activity_custom_command.*
@@ -36,7 +37,37 @@ class ActivityCustomCommand : ActivityBase() {
     }
 
     private fun runCommand() {
-        Toast.makeText(this, "还未实现此功能！", Toast.LENGTH_SHORT).show()
+        val script = command_script.text?.toString()
+        if (script.isNullOrEmpty()) {
+            Toast.makeText(this, "脚本内容不能为空哦！", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val fileName = "custom-command/tmp-run.sh"
+        val bytes = script.replace(Regex("\r\n"), "\n").toByteArray(Charset.defaultCharset())
+        if (!FileWrite.writePrivateFile(bytes, fileName, this)) {
+            Toast.makeText(this, "写入临时脚本失败！", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val fullPath = FileWrite.getPrivateFilePath(context, fileName)
+        Thread {
+            try {
+                val output = KeepShellPublic.doCmdSync("sh \"$fullPath\"")
+                val display = when {
+                    output.isBlank() -> "(执行完成，无输出)"
+                    output.length > 4000 -> output.substring(0, 4000) + "\n...(输出过长，已截断)"
+                    else -> output
+                }
+                runOnUiThread {
+                    DialogHelper.helpInfo(this, "执行结果", display)
+                }
+            } catch (ex: Exception) {
+                runOnUiThread {
+                    Toast.makeText(this, "执行失败：" + ex.message, Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
     }
 
     private fun saveCommand(title: String, script: String, replace: Boolean = false) {

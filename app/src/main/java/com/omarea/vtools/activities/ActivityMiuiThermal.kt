@@ -15,6 +15,7 @@ import com.omarea.common.shell.KernelProrp
 import com.omarea.common.shell.RootFile
 import com.omarea.common.ui.DialogHelper
 import com.omarea.library.device.MiuiThermalAESUtil
+import com.omarea.permissions.CheckRootStatus
 import com.omarea.vtools.R
 import kotlinx.android.synthetic.main.activity_miui_thermal.*
 import java.io.File
@@ -44,7 +45,12 @@ class ActivityMiuiThermal : ActivityBase() {
 
     private fun openDir() {
         try {
-            val options = applicationContext.resources.getTextArray(R.array.start_dir_options)
+            val allOptions = applicationContext.resources.getTextArray(R.array.start_dir_options)
+            val options = if (CheckRootStatus.lastCheckResult) {
+                allOptions
+            } else {
+                allOptions.copyOfRange(0, allOptions.size - 1)
+            }
             var currentIndex = 0
             DialogHelper.animDialog(
                     AlertDialog.Builder(this)
@@ -76,10 +82,14 @@ class ActivityMiuiThermal : ActivityBase() {
 
                 try {
                     readConfig()
-                    encrypted = true
                 } catch (ex: Exception) {
-                    val content = String(File(currentFile).readBytes(), Charset.forName("UTF-8")).trim()
-                    thermal_config.setText(content)
+                    val content = try {
+                        String(File(currentFile).readBytes(), Charset.forName("UTF-8"))
+                    } catch (ex2: Exception) {
+                        val output = KeepShellPublic.doCmdSync("cat \"$currentFile\"")
+                        if (output == "error") "" else output
+                    }
+                    thermal_config.setText(content.trim())
                     encrypted = false
                     return
                 }
@@ -91,8 +101,28 @@ class ActivityMiuiThermal : ActivityBase() {
 
     private fun readConfig() {
         val file = File(currentFile)
-        val output = MiuiThermalAESUtil.decrypt(file.readBytes())
-        thermal_config.setText(String(output, Charset.forName("UTF-8")))
+        var bytes: ByteArray? = null
+        if (file.canRead()) {
+            bytes = file.readBytes()
+        } else {
+            val output = KeepShellPublic.doCmdSync("cat \"$currentFile\"")
+            if (output != "error") {
+                bytes = output.toByteArray(Charset.forName("UTF-8"))
+            }
+        }
+        if (bytes == null) {
+            Toast.makeText(this, "读取文件失败，请检查是否已授予ROOT权限！", Toast.LENGTH_LONG).show()
+            return
+        }
+        val content = try {
+            val decrypted = String(MiuiThermalAESUtil.decrypt(bytes), Charset.forName("UTF-8"))
+            encrypted = true
+            decrypted
+        } catch (ex: Exception) {
+            encrypted = false
+            String(bytes, Charset.forName("UTF-8"))
+        }
+        thermal_config.setText(content)
         setTitle(file.name)
     }
 

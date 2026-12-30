@@ -161,6 +161,13 @@ class ActivityStartSplash : Activity() {
     private fun checkFileWrite(next: Runnable) {
         Thread {
             CheckRootStatus.grantPermission(this)
+            if (Build.VERSION.SDK_INT >= 33 && !checkPermission("android.permission.POST_NOTIFICATIONS")) {
+                ActivityCompat.requestPermissions(
+                        this@ActivityStartSplash,
+                        arrayOf("android.permission.POST_NOTIFICATIONS"),
+                        0x12
+                )
+            }
             if (!(checkPermission(Manifest.permission.READ_EXTERNAL_STORAGE) && checkPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE))) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     ActivityCompat.requestPermissions(

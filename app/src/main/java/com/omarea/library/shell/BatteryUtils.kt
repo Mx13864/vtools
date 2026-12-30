@@ -400,7 +400,20 @@ class BatteryUtils {
 
     //快充是否支持电池保护
     fun bpSettingSupport(): Boolean {
-        return RootFile.itemExists("/sys/class/power_supply/battery/battery_charging_enabled") || RootFile.itemExists("/sys/class/power_supply/battery/input_suspend")
+        return arrayOf(
+                "/sys/class/power_supply/battery/battery_charging_enabled",
+                "/sys/class/power_supply/battery/input_suspend",
+                "/sys/class/qcom-battery/input_suspend",
+                "/sys/class/power_supply/battery/night_charging",
+                "/sys/class/qcom-battery/night_charging",
+                "/sys/class/cms_class/disable_charge",
+                "/sys/class/power_supply/battery/charging_enabled",
+                "/sys/class/power_supply/battery/mmi_charging_enable",
+                "/sys/class/power_supply/battery/charge_control_limit",
+                "/sys/class/meizu/charger/wired_level",
+                "/sys/class/meizu/charger/wired/wired_level",
+                "/proc/oplus-votable/CHG_DISABLE/force_active"
+        ).any { RootFile.itemExists(it) }
     }
 
     // 设置充电速度限制

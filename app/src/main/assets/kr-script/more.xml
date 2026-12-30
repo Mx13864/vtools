@@ -66,6 +66,31 @@
             config-sh="file:///android_asset/kr-script/mtk/mtk.sh"
             desc="MTK/天玑专属选项" title="MTK/天玑专属"
             visible="run common/mtk_ppm.sh" />
+        <page
+            id="page-mtk-v2"
+            config-sh="file:///android_asset/kr-script/mtk/mtk_v2.sh"
+            desc="MTK/天玑专属选项(新版)" title="MTK/天玑专属(新版)"
+            visible="run common/mtk_v2.sh" />
+        <page
+            id="page-qualcomm"
+            config="qualcomm/qualcomm.xml"
+            desc="高通平台专属选项" title="高通专属"
+            visible="run common/qualcomm.sh" />
+        <page
+            id="page-oppo"
+            config="oppo/oppo.xml"
+            desc="OPPO/一加系统专属选项" title="OPPO/一加专属"
+            visible="run common/oppo_support.sh" />
+        <page
+            id="page-flyme"
+            config="flyme/flyme.xml"
+            desc="魅族Flyme系统专属选项" title="魅族专属"
+            visible="run common/flyme_support.sh" />
+        <page
+            id="page-vivo"
+            config="vivo/vivo.xml"
+            desc="vivo系统专属选项" title="vivo专属"
+            visible="run common/vivo_support.sh" />
     </group>
 
     <group>
@@ -89,5 +114,9 @@
             id="page-other"
             config="other/other.xml"
             desc="其它杂七杂八的功能" title="杂项" />
+        <page
+            id="page-display"
+            config="display/display.xml"
+            desc="屏幕、动画、显示模式等选项" title="显示、动画" />
     </group>
 </pages>

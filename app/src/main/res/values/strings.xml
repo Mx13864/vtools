@@ -103,6 +103,7 @@
     <string name="menu_custom_command">自定义命令</string>
     <string name="menu_processes">进程管理</string>
     <string name="menu_fps_chart">帧率记录</string>
+    <string name="fps_stat_format">平均：%.1f fps    最低：%.1f fps    最高：%.1f fps</string>
     <string name="menu_app_magisk">Magisk助手</string>
     <string name="menu_gesture">手势导航</string>
     <string name="menu_xposed_app">应用设置</string>
@@ -479,6 +480,7 @@
         <item>/sdcard</item>
         <item>/system/etc</item>
         <item>/vendor/etc</item>
+        <item>/data/vendor/thermal/config</item>
     </string-array>
 
 
