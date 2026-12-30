@@ -7,6 +7,7 @@ import android.os.Looper
 import android.widget.Toast
 import com.omarea.common.ui.ProgressBarDialog
 import com.omarea.krscript.model.PageNode
+import com.omarea.krscript.shortcut.ActionShortcutManager
 import com.omarea.vtools.activities.ActionPage
 import com.omarea.vtools.activities.ActivityAddinOnline
 
@@ -58,7 +59,9 @@ class OpenPageHelper(private var activity: Activity) {
             }
 
             intent?.run {
-                intent.putExtra("page", pageNode)
+                // 页面对象只通过本地存储传递（shortcutId），不序列化到 Intent，避免外部伪造
+                val shortcutId = ActionShortcutManager(activity).saveShortcutTarget(pageNode)
+                intent.putExtra("shortcutId", shortcutId)
                 activity.startActivity(intent)
             }
         } catch (ex: Exception) {

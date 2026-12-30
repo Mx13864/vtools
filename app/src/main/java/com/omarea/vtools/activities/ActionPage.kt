@@ -62,12 +62,8 @@ class ActionPage : ActivityBase() {
         val intent = this.intent
         if (intent.extras != null) {
             val extras = intent.extras
-            if (extras != null && (extras.containsKey("page") || extras.containsKey("shortcutId"))) {
-                val page = if (extras.containsKey("page")) {
-                    extras.getSerializable("page") as PageNode?
-                } else {
-                    ActionShortcutManager(this@ActionPage).getShortcutTarget("" + extras.getString("shortcutId"))
-                }
+            if (extras != null && extras.containsKey("shortcutId")) {
+                val page = ActionShortcutManager(this@ActionPage).getShortcutTarget("" + extras.getString("shortcutId"))
 
                 if (page != null) {
                     autoRunItemId = if (extras.containsKey("autoRunItemId")) ("" + extras.getString("autoRunItemId")) else ""
